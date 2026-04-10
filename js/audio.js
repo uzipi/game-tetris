@@ -10,6 +10,7 @@ export class AudioManager {
         this.musicEnabled = true;
         this.bgmOscillator = null;
         this.bgmGain = null;
+        this.bgmTimeout = null;
         this.currentBpm = 100;
     }
 
@@ -150,6 +151,10 @@ export class AudioManager {
      * 停止BGM
      */
     stopBgm() {
+        if (this.bgmTimeout) {
+            clearTimeout(this.bgmTimeout);
+            this.bgmTimeout = null;
+        }
         if (this.bgmOscillator) {
             this.bgmOscillator.stop();
             this.bgmOscillator = null;

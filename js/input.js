@@ -11,14 +11,17 @@ export class InputHandler {
             right: false,
             down: false
         };
-        this.lastKeys = { ...this.keys };
+
+        // 绑定事件处理器（需要保存引用以便移除）
+        this.boundHandleKeyDown = (e) => this.handleKeyDown(e);
+        this.boundHandleKeyUp = (e) => this.handleKeyUp(e);
 
         this.setupListeners();
     }
 
     setupListeners() {
-        document.addEventListener('keydown', (e) => this.handleKeyDown(e));
-        document.addEventListener('keyup', (e) => this.handleKeyUp(e));
+        document.addEventListener('keydown', this.boundHandleKeyDown);
+        document.addEventListener('keyup', this.boundHandleKeyUp);
     }
 
     handleKeyDown(e) {
@@ -88,7 +91,7 @@ export class InputHandler {
      * 清理事件监听
      */
     cleanup() {
-        document.removeEventListener('keydown', this.handleKeyDown);
-        document.removeEventListener('keyup', this.handleKeyUp);
+        document.removeEventListener('keydown', this.boundHandleKeyDown);
+        document.removeEventListener('keyup', this.boundHandleKeyUp);
     }
 }

@@ -64,9 +64,11 @@ const TETROMINOES = {
 };
 
 // 根据难度解锁方块
+// 难度1: 基础5种, 难度2-3: +L/J, 难度4+: 全部7种
 const PIECES_BY_DIFFICULTY = {
     1: ['I', 'O', 'T', 'S', 'Z'],
-    2: ['I', 'O', 'T', 'S', 'Z', 'L', 'J']
+    2: ['I', 'O', 'T', 'S', 'Z', 'L', 'J'],
+    3: ['I', 'O', 'T', 'S', 'Z', 'L', 'J']
 };
 
 /**
@@ -125,8 +127,11 @@ export function getRandomPiece(difficulty) {
 
     if (difficulty <= 1) {
         availablePieces = PIECES_BY_DIFFICULTY[1];
+    } else if (difficulty <= 3) {
+        availablePieces = PIECES_BY_DIFFICULTY[2];
     } else {
-        availablePieces = PIECES_BY_DIFFICULTY[2]; // 2-10都可用全部7种
+        // 难度4+: 全部7种方块
+        availablePieces = ['I', 'O', 'T', 'S', 'Z', 'L', 'J'];
     }
 
     const type = availablePieces[Math.floor(Math.random() * availablePieces.length)];
