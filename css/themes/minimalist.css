@@ -1,0 +1,29 @@
+/* 简约现代主题 */
+:root {
+    --board-bg: #f5f5f5;
+    --board-border: #e0e0e0;
+    --cell-empty: #ebebeb;
+    --cell-border: #d0d0d0;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f8f8;
+    --text-primary: #333333;
+    --text-secondary: #888888;
+    --accent: #2196f3;
+    --accent-hover: #1976d2;
+}
+
+/* 深色模式 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --board-bg: #1e1e1e;
+        --board-border: #333333;
+        --cell-empty: #2a2a2a;
+        --cell-border: #3a3a3a;
+
+        --bg-primary: #121212;
+        --bg-secondary: #1e1e1e;
+        --text-primary: #ffffff;
+        --text-secondary: #aaaaaa;
+    }
+}

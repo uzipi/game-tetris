@@ -1,0 +1,36 @@
+/* 霓虹炫酷主题 */
+:root {
+    --board-bg: #0a0a0f;
+    --board-border: #ff00ff;
+    --cell-empty: #151520;
+    --cell-border: #333;
+
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaacc;
+    --accent: #ff00ff;
+    --accent-hover: #ff66ff;
+
+    /* 方块发光效果 */
+    --glow-I: 0 0 10px #00f0f0, 0 0 20px #00f0f0;
+    --glow-O: 0 0 10px #f0f000, 0 0 20px #f0f000;
+    --glow-T: 0 0 10px #a000f0, 0 0 20px #a000f0;
+    --glow-S: 0 0 10px #00f000, 0 0 20px #00f000;
+    --glow-Z: 0 0 10px #f00000, 0 0 20px #f00000;
+    --glow-L: 0 0 10px #f0a000, 0 0 20px #f0a000;
+    --glow-J: 0 0 10px #0000f0, 0 0 20px #0000f0;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 100%);
+}
+
+.game-title {
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+}
+
+.menu-btn {
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    box-shadow: 0 0 15px #ff00ff88;
+}

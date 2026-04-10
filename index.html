@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris - 俄罗斯方块</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/themes/minimalist.css" id="theme-link">
+</head>
+<body>
+    <div id="app">
+        <!-- 开始界面 -->
+        <div id="menu-screen" class="screen active">
+            <h1 class="game-title">TETRIS</h1>
+            <div class="menu-buttons">
+                <button class="menu-btn" data-action="classic">经典模式</button>
+                <button class="menu-btn" data-action="endless">无尽模式</button>
+                <button class="menu-btn" data-action="levels">关卡模式</button>
+            </div>
+            <div class="settings-panel">
+                <div class="setting-row">
+                    <label>难度: <span id="difficulty-value">5</span></label>
+                    <input type="range" id="difficulty-slider" min="1" max="10" value="5">
+                </div>
+                <div class="setting-row theme-selector">
+                    <label>主题:</label>
+                    <div class="theme-options">
+                        <button class="theme-btn active" data-theme="minimalist" title="简约现代">□</button>
+                        <button class="theme-btn" data-theme="neon" title="霓虹炫酷">◐</button>
+                        <button class="theme-btn" data-theme="pixel" title="像素复古">▣</button>
+                        <button class="theme-btn" data-theme="glass" title="玻璃拟态">◑</button>
+                    </div>
+                </div>
+            </div>
+            <div class="high-scores">
+                <h3>最高分</h3>
+                <div id="scores-list"></div>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen">
+            <div class="game-container">
+                <div class="game-board-wrapper">
+                    <canvas id="game-board" width="300" height="600"></canvas>
+                </div>
+                <div class="game-info">
+                    <div class="info-box">
+                        <span class="label">下一个</span>
+                        <canvas id="next-piece" width="120" height="120"></canvas>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">分数</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">难度</span>
+                        <span id="level">1</span>
+                    </div>
+                    <div class="info-box mode-classic" style="display:none">
+                        <span class="label">生命</span>
+                        <span id="lives">3</span>
+                    </div>
+                    <div class="info-box mode-endless" style="display:none">
+                        <span class="label">时间</span>
+                        <span id="time">0:00</span>
+                    </div>
+                    <div class="info-box mode-levels" style="display:none">
+                        <span class="label">关卡目标</span>
+                        <span id="target">10行</span>
+                    </div>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="pause-btn">暂停</button>
+                <button id="restart-btn">重新开始</button>
+                <button id="quit-btn">退出</button>
+            </div>
+        </div>
+
+        <!-- 结算界面 -->
+        <div id="gameover-screen" class="screen">
+            <h2 id="gameover-title">游戏结束</h2>
+            <div class="result-box">
+                <p>分数: <span id="final-score">0</span></p>
+                <p id="new-record" class="hidden">🎉 新纪录!</p>
+            </div>
+            <div class="gameover-buttons">
+                <button class="menu-btn" data-action="replay">再玩一次</button>
+                <button class="menu-btn" data-action="menu">返回菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
